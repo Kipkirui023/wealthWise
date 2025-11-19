@@ -1,0 +1,421 @@
+{% extends "base.html" %}
+
+{% block title %}WealthWise AI - Financial Health Analysis{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <h1 class="hero-title">
+        <span>💰</span>
+        WealthWise AI
+    </h1>
+    <p class="hero-subtitle">
+        Get intelligent financial health analysis with personalized recommendations and actionable insights.
+    </p>
+</div>
+
+<div class="container">
+    <!-- Features Grid -->
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Comprehensive Analysis</h3>
+            <p>Get a complete assessment of your financial health across multiple categories including debt, savings, and investments.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Personalized Recommendations</h3>
+            <p>Receive tailored advice based on your unique financial situation and goals.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Actionable Insights</h3>
+            <p>Clear, practical steps to improve your financial health and build wealth over time.</p>
+        </div>
+    </div>
+    <!-- Market Overview Section -->
+{% if market_context %}
+<div class="market-overview-section">
+    <h2 style="text-align: center; color: white; margin: 3rem 0 2rem 0;">📈 Live Market Overview</h2>
+    
+    <div class="market-cards">
+        {% if market_context.market_data %}
+        <div class="market-card">
+            <div class="market-card-header">
+                <h3>{{ market_context.market_data.sp500.name }}</h3>
+                <span class="sentiment-badge {{ market_context.market_data.market_sentiment }}">
+                    {{ market_context.market_data.market_sentiment }}
+                </span>
+            </div>
+            <div class="market-card-content">
+                <div class="market-price">${{ "%.2f"|format(market_context.market_data.sp500.price) }}</div>
+                <div class="market-change {{ 'positive' if market_context.market_data.sp500.change_percent > 0 else 'negative' }}">
+                    {{ "%+.2f"|format(market_context.market_data.sp500.change) }} ({{ "%+.2f"|format(market_context.market_data.sp500.change_percent) }}%)
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if market_context.market_data.interest_rates %}
+        <div class="market-card">
+            <div class="market-card-header">
+                <h3>Interest Rates</h3>
+                <span class="rate-icon">📊</span>
+            </div>
+            <div class="market-card-content">
+                <div class="rate-item">
+                    <span>Fed Funds:</span>
+                    <strong>{{ "%.2f"|format(market_context.market_data.interest_rates.fed_funds) }}%</strong>
+                </div>
+                <div class="rate-item">
+                    <span>30Y Mortgage:</span>
+                    <strong>{{ "%.2f"|format(market_context.market_data.interest_rates.mortgage_30y) }}%</strong>
+                </div>
+                <div class="rate-item">
+                    <span>Savings APY:</span>
+                    <strong>{{ "%.2f"|format(market_context.market_data.interest_rates.savings_apy) }}%</strong>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if market_context.market_data.economic_indicators %}
+        <div class="market-card">
+            <div class="market-card-header">
+                <h3>Economic Indicators</h3>
+                <span class="economy-icon">🌍</span>
+            </div>
+            <div class="market-card-content">
+                <div class="indicator-item">
+                    <span>Inflation:</span>
+                    <strong>{{ "%.1f"|format(market_context.market_data.economic_indicators.inflation_rate) }}%</strong>
+                </div>
+                <div class="indicator-item">
+                    <span>Unemployment:</span>
+                    <strong>{{ "%.1f"|format(market_context.market_data.economic_indicators.unemployment_rate) }}%</strong>
+                </div>
+                <div class="indicator-item">
+                    <span>GDP Growth:</span>
+                    <strong>{{ "%.1f"|format(market_context.market_data.economic_indicators.gdp_growth) }}%</strong>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Financial News -->
+    {% if market_context.financial_news %}
+    <div class="news-section">
+        <h3 style="color: white; margin: 2rem 0 1rem 0;">📰 Latest Financial News</h3>
+        <div class="news-cards">
+            {% for news in market_context.financial_news %}
+            <div class="news-card">
+                <div class="news-category {{ news.sentiment }}">{{ news.category }}</div>
+                <h4>{{ news.title }}</h4>
+                <p>{{ news.summary }}</p>
+                <div class="news-meta">
+                    <span class="news-sentiment {{ news.sentiment }}">{{ news.sentiment }}</span>
+                    <span class="news-impact">Impact: {{ news.impact }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.market-overview-section {
+    margin: 3rem 0;
+}
+
+.market-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.market-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 1.5rem;
+    color: white;
+}
+
+.market-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.market-card-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.sentiment-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.sentiment-badge.bullish {
+    background: #10b981;
+    color: white;
+}
+
+.sentiment-badge.bearish {
+    background: #ef4444;
+    color: white;
+}
+
+.sentiment-badge.neutral {
+    background: #f59e0b;
+    color: white;
+}
+
+.market-price {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.market-change {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.market-change.positive {
+    color: #10b981;
+}
+
+.market-change.negative {
+    color: #ef4444;
+}
+
+.rate-item, .indicator-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rate-item:last-child, .indicator-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.news-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1rem;
+}
+
+.news-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 1.5rem;
+    color: white;
+}
+
+.news-category {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    background: rgba(37, 99, 235, 0.3);
+}
+
+.news-card h4 {
+    margin: 0 0 0.75rem 0;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.news-card p {
+    margin: 0 0 1rem 0;
+    opacity: 0.9;
+    line-height: 1.5;
+    font-size: 0.9rem;
+}
+
+.news-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+}
+
+.news-sentiment {
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.news-sentiment.positive {
+    background: rgba(16, 185, 129, 0.3);
+    color: #10b981;
+}
+
+.news-sentiment.negative {
+    background: rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+}
+
+.news-sentiment.neutral {
+    background: rgba(245, 158, 11, 0.3);
+    color: #f59e0b;
+}
+
+.news-impact {
+    opacity: 0.8;
+}
+</style>
+{% endif %}
+
+    <!-- Analysis Form -->
+    <div class="analysis-form">
+        <h2>Start Your Financial Health Assessment</h2>
+        
+        {% if error %}
+        <div class="error-message">
+            ⚠️ {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="/analyze">
+            <!-- Personal Information -->
+            <div class="form-section">
+                <h3>👤 Personal Information</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="age">Your Age</label>
+                        <input type="number" id="age" name="age" min="18" max="100" value="30" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Income & Expenses -->
+            <div class="form-section">
+                <h3>💵 Income & Expenses</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="monthly_income">Monthly Income ($)</label>
+                        <input type="number" id="monthly_income" name="monthly_income" min="0" step="100" value="5000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="monthly_expenses">Monthly Expenses ($)</label>
+                        <input type="number" id="monthly_expenses" name="monthly_expenses" min="0" step="100" value="3500" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="housing_cost">Monthly Housing Cost ($)</label>
+                        <input type="number" id="housing_cost" name="housing_cost" min="0" step="100" value="1500" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Savings & Debt -->
+            <div class="form-section">
+                <h3>🏦 Savings & Debt</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="emergency_savings">Emergency Savings ($)</label>
+                        <input type="number" id="emergency_savings" name="emergency_savings" min="0" step="500" value="10000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="retirement_savings">Retirement Savings ($)</label>
+                        <input type="number" id="retirement_savings" name="retirement_savings" min="0" step="1000" value="50000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="monthly_savings">Monthly Savings ($)</label>
+                        <input type="number" id="monthly_savings" name="monthly_savings" min="0" step="50" value="750" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="total_monthly_debt">Monthly Debt Payments ($)</label>
+                        <input type="number" id="total_monthly_debt" name="total_monthly_debt" min="0" step="50" value="500" required>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                🚀 Analyze My Financial Health
+            </button>
+        </form>
+    </div>
+</div>
+
+<style>
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.live-metrics {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+}
+
+.live-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.live-metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.metric-label {
+    font-weight: 600;
+}
+
+.metric-value {
+    font-weight: bold;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.9rem;
+}
+
+.metric-value.good {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.metric-value.poor {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+</style>
+{% endblock %}

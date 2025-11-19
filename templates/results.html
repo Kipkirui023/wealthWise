@@ -1,0 +1,403 @@
+{% extends "base.html" %}
+
+{% block title %}WealthWise AI - Analysis Results{% endblock %}
+
+{% block extra_css %}
+<style>
+.score-circle {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.score-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.score-bg {
+    fill: none;
+    stroke: #e5e7eb;
+    stroke-width: 8;
+}
+
+.score-progress {
+    fill: none;
+    stroke: #2563eb;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 565.48;
+    stroke-dashoffset: {{ 565.48 * (1 - results.final_score / 100) }};
+    transition: stroke-dashoffset 1s ease-in-out;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Results Header -->
+    <div class="results-header">
+        <h1>
+            <span>📊</span>
+            Financial Health Report
+        </h1>
+        <a href="/" class="back-btn">
+            ← New Analysis
+        </a>
+    </div>
+
+    <!-- Score Section -->
+    <div class="score-section">
+        <div class="score-display">
+            <div class="score-circle">
+                <svg class="score-svg" viewBox="0 0 200 200">
+                    <circle class="score-bg" cx="100" cy="100" r="90"></circle>
+                    <circle class="score-progress" cx="100" cy="100" r="90"></circle>
+                </svg>
+                <div class="score-text">
+                    <span class="score-value">{{ results.final_score }}/100</span>
+                    <span class="score-grade">Grade: {{ results.grade }}</span>
+                </div>
+            </div>
+            <div class="score-details">
+                <h3>Your Financial Health Score</h3>
+                <p class="score-description">
+                    This score represents your overall financial health based on key metrics including 
+                    debt management, savings habits, emergency preparedness, and retirement planning.
+                </p>
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>Financial Health Progress</span>
+                        <span>{{ results.final_score }}%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ results.final_score }}%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Metrics -->
+    <div class="metrics-section">
+        <h2>📈 Key Financial Metrics</h2>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon">💰</div>
+                <h3>Debt-to-Income Ratio</h3>
+                <div class="metric-value {{ 'good' if results.metrics.debt_ratio <= 0.36 else 'poor' }}">
+                    {{ "%.1f"|format(results.metrics.debt_ratio * 100) }}%
+                </div>
+                <div class="metric-status">
+                    {% if results.metrics.debt_ratio <= 0.36 %}
+                    ✅ Healthy (≤36%)
+                    {% else %}
+                    ⚠️ High (>36%)
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">🏦</div>
+                <h3>Savings Rate</h3>
+                <div class="metric-value {{ 'good' if results.metrics.savings_rate >= 0.15 else 'poor' }}">
+                    {{ "%.1f"|format(results.metrics.savings_rate * 100) }}%
+                </div>
+                <div class="metric-status">
+                    {% if results.metrics.savings_rate >= 0.15 %}
+                    ✅ Excellent (≥15%)
+                    {% else %}
+                    ⚠️ Low (<15%)
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">🏠</div>
+                <h3>Housing Cost</h3>
+                <div class="metric-value {{ 'good' if results.metrics.housing_ratio <= 0.30 else 'poor' }}">
+                    {{ "%.1f"|format(results.metrics.housing_ratio * 100) }}%
+                </div>
+                <div class="metric-status">
+                    {% if results.metrics.housing_ratio <= 0.30 %}
+                    ✅ Good (≤30%)
+                    {% else %}
+                    ⚠️ High (>30%)
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">🛡️</div>
+                <h3>Emergency Fund</h3>
+                <div class="metric-value {{ 'good' if results.metrics.emergency_coverage >= 3 else 'poor' }}">
+                    {{ "%.1f"|format(results.metrics.emergency_coverage) }} months
+                </div>
+                <div class="metric-status">
+                    {% if results.metrics.emergency_coverage >= 3 %}
+                    ✅ Adequate (≥3 months)
+                    {% else %}
+                    ⚠️ Low (<3 months)
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- Recommendations -->
+    <div class="recommendations-section">
+        <h2>🎯 Personalized Recommendations</h2>
+        {% for rec in results.recommendations %}
+        <div class="recommendation {{ rec.severity }}">
+            <div class="rec-header">
+                <span class="rec-severity">{{ rec.severity|upper }}</span>
+                <span class="rec-impact">Impact: {{ "%+.1f"|format(rec.score_impact) }} points</span>
+            </div>
+            <h3>{{ rec.message }}</h3>
+            <p class="rec-explanation">{{ rec.explanation }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Market-Aware Recommendations -->
+{% if results.market_context %}
+<div class="market-context-section">
+    <h2>🌍 Market Context & Insights</h2>
+    
+    <!-- Market-Aware Tips -->
+    <div class="context-tips">
+        <h3>💡 Personalized Market Insights</h3>
+        <div class="tips-grid">
+            {% for tip in results.market_context.finance_tips %}
+            <div class="tip-card">
+                <div class="tip-icon">💡</div>
+                <p>{{ tip }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Investment Ideas -->
+    {% if results.investment_ideas %}
+    <div class="investment-ideas">
+        <h3>💼 Investment Ideas for Your Risk Profile: {{ results.risk_profile|title }}</h3>
+        <div class="investment-grid">
+            {% for idea in results.investment_ideas %}
+            <div class="investment-card">
+                <div class="investment-header">
+                    <h4>{{ idea.type }}</h4>
+                    <span class="risk-badge {{ idea.risk|lower }}">{{ idea.risk }}</span>
+                </div>
+                <p class="investment-description">{{ idea.description }}</p>
+                <div class="investment-details">
+                    {% if idea.current_rate %}
+                    <div class="detail-item">
+                        <span>Current Rate:</span>
+                        <strong>{{ "%.2f"|format(idea.current_rate) }}%</strong>
+                    </div>
+                    {% endif %}
+                    {% if idea.current_price %}
+                    <div class="detail-item">
+                        <span>Current Price:</span>
+                        <strong>${{ "%.2f"|format(idea.current_price) }}</strong>
+                    </div>
+                    {% endif %}
+                    {% if idea.performance %}
+                    <div class="detail-item">
+                        <span>Performance:</span>
+                        <strong class="{{ 'positive' if idea.performance > 0 else 'negative' }}">
+                            {{ "%+.2f"|format(idea.performance) }}%
+                        </strong>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.market-context-section {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.market-context-section h2 {
+    margin-bottom: 2rem;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.context-tips {
+    margin-bottom: 2.5rem;
+}
+
+.context-tips h3 {
+    margin-bottom: 1.5rem;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.tip-card {
+    background: #f0f9ff;
+    border: 2px solid #bae6fd;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.tip-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.tip-card p {
+    margin: 0;
+    color: #0369a1;
+    line-height: 1.5;
+}
+
+.investment-ideas h3 {
+    margin-bottom: 1.5rem;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.investment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.investment-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.investment-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.investment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.investment-header h4 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 1.1rem;
+}
+
+.risk-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.risk-badge.very low, .risk-badge.low {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.risk-badge.medium {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.risk-badge.high {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.investment-description {
+    color: #6b7280;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    font-size: 0.9rem;
+}
+
+.investment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.detail-item span {
+    color: #6b7280;
+}
+
+.detail-item strong {
+    color: #1f2937;
+}
+
+.detail-item strong.positive {
+    color: #10b981;
+}
+
+.detail-item strong.negative {
+    color: #ef4444;
+}
+</style>
+{% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate score progress circle
+    const progressCircle = document.querySelector('.score-progress');
+    if (progressCircle) {
+        // Force reflow to trigger animation
+        progressCircle.style.display = 'none';
+        progressCircle.offsetHeight; // Trigger reflow
+        progressCircle.style.display = 'block';
+    }
+
+    // Add smooth animations to recommendations
+    const recommendations = document.querySelectorAll('.recommendation');
+    recommendations.forEach((rec, index) => {
+        rec.style.animationDelay = `${index * 0.1}s`;
+        rec.classList.add('fade-in');
+    });
+});
+</script>
+{% endblock %}

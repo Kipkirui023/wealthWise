@@ -1,0 +1,219 @@
+[
+  {
+    "timestamp": "2025-11-19T14:51:55.025870",
+    "user_data": {
+      "age": 30,
+      "monthly_income": 5000.0,
+      "monthly_expenses": 3500.0,
+      "housing_cost": 1500.0,
+      "emergency_savings": 10000.0,
+      "retirement_savings": 50000.0,
+      "monthly_savings": 750.0,
+      "total_monthly_debt": 500.0
+    },
+    "analysis_results": {
+      "final_score": 99,
+      "risk_profile": "aggressive"
+    },
+    "user_feedback": null,
+    "features": [
+      30.0,
+      5000.0,
+      3500.0,
+      0.3,
+      0.1,
+      0.15,
+      2.857142857142857,
+      0.8333333333333334,
+      900.0,
+      8.517193191416238,
+      1.5
+    ]
+  },
+  {
+    "timestamp": "2025-11-19T14:52:12.981975",
+    "user_data": {
+      "age": 30,
+      "monthly_income": 5000.0,
+      "monthly_expenses": 3500.0,
+      "housing_cost": 1500.0,
+      "emergency_savings": 10000.0,
+      "retirement_savings": 50000.0,
+      "monthly_savings": 750.0,
+      "total_monthly_debt": 500.0
+    },
+    "analysis_results": {
+      "final_score": 99,
+      "risk_profile": "aggressive"
+    },
+    "user_feedback": null,
+    "features": [
+      30.0,
+      5000.0,
+      3500.0,
+      0.3,
+      0.1,
+      0.15,
+      2.857142857142857,
+      0.8333333333333334,
+      900.0,
+      8.517193191416238,
+      1.5
+    ]
+  },
+  {
+    "timestamp": "2025-11-19T16:54:30.926162",
+    "user_data": {
+      "age": 30,
+      "monthly_income": 5000.0,
+      "monthly_expenses": 3500.0,
+      "housing_cost": 1500.0,
+      "emergency_savings": 10000.0,
+      "retirement_savings": 50000.0,
+      "monthly_savings": 750.0,
+      "total_monthly_debt": 500.0
+    },
+    "analysis_results": {
+      "final_score": 99,
+      "risk_profile": "aggressive"
+    },
+    "user_feedback": null,
+    "features": [
+      30.0,
+      5000.0,
+      3500.0,
+      0.3,
+      0.1,
+      0.15,
+      2.857142857142857,
+      0.8333333333333334,
+      900.0,
+      8.517193191416238,
+      1.5
+    ]
+  },
+  {
+    "timestamp": "2025-11-19T16:55:22.694123",
+    "user_data": {
+      "age": 30,
+      "monthly_income": 500.0,
+      "monthly_expenses": 3500.0,
+      "housing_cost": 1500.0,
+      "emergency_savings": 10000.0,
+      "retirement_savings": 50000.0,
+      "monthly_savings": 750.0,
+      "total_monthly_debt": 500.0
+    },
+    "analysis_results": {
+      "final_score": 91,
+      "risk_profile": "aggressive"
+    },
+    "user_feedback": null,
+    "features": [
+      30.0,
+      500.0,
+      3500.0,
+      3.0,
+      1.0,
+      1.5,
+      2.857142857142857,
+      8.333333333333334,
+      900.0,
+      6.214608098422191,
+      1.5
+    ]
+  },
+  {
+    "timestamp": "2025-11-19T16:57:27.271465",
+    "user_data": {
+      "age": 18,
+      "monthly_income": 500.0,
+      "monthly_expenses": 600.0,
+      "housing_cost": 1500.0,
+      "emergency_savings": 10000.0,
+      "retirement_savings": 50000.0,
+      "monthly_savings": 750.0,
+      "total_monthly_debt": 500.0
+    },
+    "analysis_results": {
+      "final_score": 100,
+      "risk_profile": "aggressive"
+    },
+    "user_feedback": null,
+    "features": [
+      18.0,
+      500.0,
+      600.0,
+      3.0,
+      1.0,
+      1.5,
+      16.666666666666668,
+      8.333333333333334,
+      324.0,
+      6.214608098422191,
+      1.5
+    ]
+  },
+  {
+    "timestamp": "2025-11-19T16:59:56.119550",
+    "user_data": {
+      "age": 30,
+      "monthly_income": 5000.0,
+      "monthly_expenses": 3500.0,
+      "housing_cost": 1500.0,
+      "emergency_savings": 10000.0,
+      "retirement_savings": 50000.0,
+      "monthly_savings": 750.0,
+      "total_monthly_debt": 500.0
+    },
+    "analysis_results": {
+      "final_score": 99,
+      "risk_profile": "aggressive"
+    },
+    "user_feedback": null,
+    "features": [
+      30.0,
+      5000.0,
+      3500.0,
+      0.3,
+      0.1,
+      0.15,
+      2.857142857142857,
+      0.8333333333333334,
+      900.0,
+      8.517193191416238,
+      1.5
+    ]
+  },
+  {
+    "timestamp": "2025-11-19T17:02:33.440149",
+    "user_data": {
+      "age": 30,
+      "monthly_income": 5000.0,
+      "monthly_expenses": 3500.0,
+      "housing_cost": 1500.0,
+      "emergency_savings": 10000.0,
+      "retirement_savings": 50000.0,
+      "monthly_savings": 750.0,
+      "total_monthly_debt": 500.0
+    },
+    "analysis_results": {
+      "final_score": 99,
+      "risk_profile": "aggressive"
+    },
+    "user_feedback": null,
+    "features": [
+      30.0,
+      5000.0,
+      3500.0,
+      0.3,
+      0.1,
+      0.15,
+      2.857142857142857,
+      0.8333333333333334,
+      900.0,
+      8.517193191416238,
+      1.5
+    ]
+  }
+]
